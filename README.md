@@ -86,6 +86,29 @@ general one, is not a conflict) and the same evidence standard (a fault found on
 official words. [LOGIC.md](LOGIC.md) describes each, lists every candidate the readings considered and rejected, and
 gives the numbers of the sweep.
 
+## The Civil Code and the criminal laws, checked against the Constitution
+
+[CROSSCHECK.md](CROSSCHECK.md) reads every article in force of the Civil Code and of the criminal laws of
+[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code) against this Constitution,
+with Lexifina's kinds and evidence standards: 2,622 articles in 26 batches, two readers and a third
+for every finding they did not share, and the Supreme Court's decisions researched with sources. It lists
+**24** faults, 12 in the Civil Code and 12 in the criminal laws:
+
+| kind | faults |
+|---|---|
+| Conflicting rules | 10 |
+| Conflicting figures | 0 |
+| Conflicting definitions | 0 |
+| Circular definitions | 0 |
+| Vacuous conditions | 1 |
+| Gaps | 3 |
+| Stale names | 2 |
+| Held unconstitutional or not received, still printed in force | 8 |
+
+The Lean library `BrCross` imports the three projects and proves that every fault's words are printed in force where
+the report says, that every citation of the Constitution in the codes lands on a unit in force, and that the figures the
+codes share with the Constitution are the same numbers. The rows are in `results/cross/`, the readings in `review/cross/`.
+
 ## Figures, read by the kernel
 
 `BrConst/Quantities.lean` names each figure by its unit and its exact words; the kernel checks the words are printed

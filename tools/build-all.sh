@@ -29,5 +29,11 @@ python3 -I tools/results.py > /dev/null
 python3 -I tools/report.py > /dev/null
 python3 -I tools/logic_report.py
 python3 -I tools/report_md.py
+# the cross-check of the Civil Code and the criminal laws against the Constitution (CROSSCHECK.md)
+python3 -I tools/cross_harvest.py > /dev/null
+python3 -I tools/cross_gen.py
+lake build BrCross 2>&1 | grep -v '^trace' | tail -3
+python3 -I tools/cross_origin.py > /dev/null
+python3 -I tools/cross_report.py
 python3 -I tools/readme_render.py
 echo "BUILD-ALL DONE"

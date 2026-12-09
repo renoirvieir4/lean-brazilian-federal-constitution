@@ -67,6 +67,17 @@ def values():
     v["law_numbering_pt"] = "nenhum defeito de numeração" if n == 0 else f"{n} defeitos de numeração"
     v["addedProved"] = c["review"]["candidates"].get("addedProvedByProgram", 0)
     v["k_logicProved"] = sum(r["family"] == "logic" and r["basis"] == "proved" for r in rows)
+    # the cross-check of the Civil Code and the criminal laws against the Constitution (CROSSCHECK.md)
+    xf = ROOT / "results/cross/faults.jsonl"
+    if xf.exists():
+        x = [json.loads(l) for l in xf.read_text(encoding="utf-8").splitlines() if l.strip()]
+        st = load("review/cross/stats.json")
+        xk = Counter(r["kind"] for r in x)
+        v.update({"x_total": len(x), "x_cc": sum(r["code"] == "cc" for r in x), "x_penal": sum(r["code"] == "penal" for r in x),
+                  "x_articles": st["articlesRead"], "x_batches": st["batchesRead"]})
+        for kind in ("contradiction", "conflictingFigures", "conflictingDefinition", "circular", "vacuousCondition", "gap",
+                     "staleName", "heldUnconstitutional"):
+            v["x_" + kind] = xk.get(kind, 0)
     return v
 
 

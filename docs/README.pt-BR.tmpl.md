@@ -59,6 +59,30 @@ achado só por leitura nunca é marcado como provado):
 oficiais. O [LOGIC.md](LOGIC.md) descreve cada um, lista cada candidato que as leituras consideraram e rejeitaram e dá os
 números da varredura.
 
+## O Código Civil e as leis penais, conferidos com a Constituição
+
+[CROSSCHECK.md](CROSSCHECK.md) (em inglês) lê cada artigo em vigor do Código Civil e das leis penais do
+[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code) contra esta Constituição,
+com os tipos e os padrões de evidência da Lexifina: {{x_articles}} artigos em {{x_batches}} lotes, dois leitores e um
+terceiro para cada achado que os dois não compartilharam, e as decisões do Supremo Tribunal Federal pesquisadas com
+fontes. Lista **{{x_total}}** defeitos, {{x_cc}} no Código Civil e {{x_penal}} nas leis penais:
+
+| tipo | defeitos |
+|---|---|
+| Regras conflitantes | {{x_contradiction}} |
+| Números conflitantes | {{x_conflictingFigures}} |
+| Definições conflitantes | {{x_conflictingDefinition}} |
+| Definições circulares | {{x_circular}} |
+| Condições vazias | {{x_vacuousCondition}} |
+| Lacunas | {{x_gap}} |
+| Nomes obsoletos | {{x_staleName}} |
+| Declarados inconstitucionais ou não recepcionados, ainda impressos como vigentes | {{x_heldUnconstitutional}} |
+
+A biblioteca Lean `BrCross` importa os três projetos e prova que as palavras de cada defeito estão impressas como
+vigentes onde o relatório diz, que toda citação da Constituição nos códigos cai em uma unidade em vigor, e que os
+números que os códigos compartilham com a Constituição são os mesmos. As linhas estão em `results/cross/`, as leituras
+em `review/cross/`.
+
 ## Números, lidos pelo núcleo
 
 `BrConst/Quantities.lean` nomeia cada número pelo seu dispositivo e pelas palavras exatas; o núcleo confere que as
