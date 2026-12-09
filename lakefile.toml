@@ -1,0 +1,6 @@
+name = "lean-brazilian-federal-constitution"
+version = "0.1.0"
+defaultTargets = ["BrConst"]
+
+[[lean_lib]]
+name = "BrConst"
