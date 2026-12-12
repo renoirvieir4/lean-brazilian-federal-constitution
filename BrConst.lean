@@ -13,3 +13,4 @@ import BrConst.Figures
 import BrConst.Logic
 import BrConst.Rules
 import BrConst.Index
+import BrConst.Cases

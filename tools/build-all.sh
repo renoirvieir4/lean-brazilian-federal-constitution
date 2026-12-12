@@ -21,7 +21,9 @@ python3 -I tools/audit_units.py > /dev/null
 # the text index and the search page
 python3 -I tools/index.py
 # proofs
-lake build BrConst 2>&1 | grep -v '^trace' | tail -3
+lake build BrConst
+lake test
+lake env lean examples/Cases.lean
 python3 -I tools/no_sorry.py
 lake env lean tools/axioms.lean
 # reports in the form of Lexifina's, and the READMEs (every number from results/)
@@ -32,7 +34,7 @@ python3 -I tools/report_md.py
 # the cross-check of the Civil Code and the criminal laws against the Constitution (CROSSCHECK.md)
 python3 -I tools/cross_harvest.py > /dev/null
 python3 -I tools/cross_gen.py
-lake build BrCross 2>&1 | grep -v '^trace' | tail -3
+lake build BrCross
 python3 -I tools/cross_origin.py > /dev/null
 python3 -I tools/cross_report.py
 python3 -I tools/readme_render.py

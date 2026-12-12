@@ -23,6 +23,25 @@ This is the third project of its kind for Brazilian law, after
 
 *Leia em português: [README.pt-BR.md](README.pt-BR.md).*
 
+## Executable rules and reasoning in Lean
+
+Check quorums, the two rounds of an amendment, selected candidacy conditions, military service and
+municipal limits. With 81 members the example needs 49 votes, so 48 fall short.
+
+```sh
+lake exe cases '{"vote":{"quorum":"amendment","members":81,"yes":48}}'
+lake exe cases
+lake test
+```
+
+The first command evaluates one case. The second prints sample inputs and outputs for every query.
+The third checks the [regression examples](BrConst/Cases/Tests.lean). Results distinguish missing evidence,
+judgments reserved for a reader and a rule blocked by a fact or exception.
+
+The [case guide](CASES.md) maps the code to the [Lean Law Map](https://lszoszk.github.io/lean-law-map/).
+Alongside the structural checks (A) it covers executable rules with all-input proofs (B), defeasible
+reasoning (C) and proofs about the logic of duty, permission and prohibition (D).
+
 ## Inconsistencies found in the Constitution
 
 **122 inconsistencies in the Constitution itself**, each checked against the text as promulgated (the

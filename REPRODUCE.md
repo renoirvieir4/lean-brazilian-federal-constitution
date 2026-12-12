@@ -15,6 +15,8 @@ Everything the repository states can be rebuilt from the official pages it read.
    proof uses `sorry`, `admit` or `native_decide`, prints the axioms of every headline theorem, and writes the reports
    (`results/`, `REPORT.md`, `LOGIC.md`) and the READMEs, whose numbers all come from `results/`. The kernel also reads
    the shares, schedules, ages, quorums and bracket tables of `BrConst/Quantities.lean` from the words.
+   The same script runs `lake test` and `lake env lean examples/Cases.lean` to check the
+   [executable models](CASES.md) and examples.
 4. **The readings** (the typed rules, the faults found by reading, the logic sweep) are data in `review/`: the specs
    the readers followed (`review/rules/SPEC.md`, `REVIEW.md`, `FOCUS.md`; `review/logic/SPEC.md`, `REVIEW.md`),
    their inputs, their outputs and the second readers' logs. To re-run one, give a reader the spec and the input file;

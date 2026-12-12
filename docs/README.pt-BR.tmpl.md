@@ -23,6 +23,25 @@ Este é o terceiro projeto do tipo para o direito brasileiro, depois de
 
 *Read in English: [README.md](README.md).*
 
+## Regras executáveis e raciocínio em Lean
+
+Confira quóruns, os dois turnos de uma emenda, condições de elegibilidade, serviço militar e limites
+municipais. Com 81 membros, o exemplo exige 49 votos e 48 são insuficientes.
+
+```sh
+lake exe cases '{"vote":{"quorum":"amendment","members":81,"yes":48}}'
+lake exe cases
+lake test
+```
+
+O primeiro comando avalia um caso. O segundo mostra entradas e saídas para cada consulta. O terceiro
+verifica os [exemplos de teste](BrConst/Cases/Tests.lean). O modelo distingue fato ausente (`missing`),
+juízo pendente (`review`) e condição não satisfeita (`blocked`). A interpretação e os fatos cabem ao leitor.
+
+O [guia de casos](CASES.md) relaciona o código às rotas do [Lean Law Map](https://lszoszk.github.io/lean-law-map/).
+Além da estrutura (A), há funções com provas para todas as entradas (B), regras com exceções (C)
+e provas de lógica deôntica sobre dever, permissão e proibição (D).
+
 ## Inconsistências encontradas na Constituição
 
 **{{faultsLaw}} inconsistências na própria Constituição**, cada uma conferida com o texto como promulgado (a

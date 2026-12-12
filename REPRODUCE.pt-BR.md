@@ -16,6 +16,8 @@ Tudo o que o repositório afirma pode ser refeito a partir das páginas oficiais
    `sorry`, `admit` ou `native_decide`, lista os axiomas de cada teorema principal e escreve os relatórios (`results/`,
    `REPORT.md`, `LOGIC.md`) e os READMEs, cujos números vêm todos de `results/`. O núcleo também lê do texto as
    partilhas, cronogramas, idades, quóruns e faixas de `BrConst/Quantities.lean`.
+   O mesmo script executa `lake test` e `lake env lean examples/Cases.lean` para verificar os
+   [modelos executáveis](CASES.md) e os exemplos.
 4. **As leituras** (as normas tipadas, os defeitos achados por leitura, a varredura lógica) são dados em `review/`: as
    especificações que os leitores seguiram (`review/rules/SPEC.md`, `REVIEW.md`, `FOCUS.md`; `review/logic/SPEC.md`,
    `REVIEW.md`), suas entradas, suas saídas e os registros da segunda leitura. Para refazer uma, dê a um leitor a
