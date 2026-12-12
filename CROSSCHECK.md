@@ -2,7 +2,15 @@
 
 Every unit in force of the Civil Code (Lei 10.406/2002) and of the criminal laws of [lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code) (the Criminal Code and ten laws on white-collar, financial and organized crime) read against the Federal Constitution of 1988, the ADCT and the amendments' own articles, for the faults Lexifina reported in US law ([blog](https://lexifina.com/blog/logical-errors-in-us-law), [lean-us-law](https://github.com/lexifina/lean-us-law)), with the same criteria and the same evidence standards. Vague wording is reported only where it is one of Lexifina's kinds (a circular or conflicting definition, a gap, a vacuous condition); a vague term alone is not a fault here.
 
-The codes come from their own projects at the revisions pinned in `audit/lake-manifest.json` ([lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code), [lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code)); the Lean library `BrCross` imports all three and proves what the words settle.
+## Constitutional priority in Lean
+
+The Constitution builds independently. Each code checks the [constitutional requirements](BrConst/Guarantees.lean) during its own build. The separate [audit](audit/lake-manifest.json) checks both against this Constitution. To reproduce it run `sh tools/build-cross.sh`.
+
+- The [civil proofs](https://github.com/renoirvieir4/lean-brazilian-civil-code/blob/e6421e32e1db0cc4ecd44eb7c2e8c9341d66b617/BrLaw/Compatibility.lean) cover the public property bar and the urban and rural possession routes.
+- The [criminal proofs](https://github.com/renoirvieir4/lean-brazilian-criminal-code/blob/85b0afb6f126ca15de6232cb313bffa805129300/BrPenal/Compatibility.lean) cover selected limits on punishment, the age bar and ordinary prescription.
+- The [priority proof](BrConst/Compatibility.lean) keeps only constitutional forces when resolved rules on the same issue conflict. [Examples and limits](CASES.md) explain how to select a comparison.
+
+[Lean checks](BrCross/Review.lean) that every one of the 24 entries below reaches its code's `review` and `compatibility` queries. A matching finding prevents automatic approval. The findings preserve the distinction between a reading and a recorded court decision. Confirming that the words are printed does not settle their interpretation.
 
 ## How it was done
 
@@ -390,13 +398,14 @@ The codes cite the Constitution five times, all in the criminal laws (the Civil 
 
 ## Court decisions on the codes, not counted
 
-Decisions that impose a reading of the words (interpretação conforme), uphold them, are pending, or could not be confirmed from a source: the words stand, so they are not faults of the text.
+These decisions concern superseded wording, require a specific reading (interpretação conforme), uphold a provision or remain pending or unconfirmed. Each row records why it is outside the findings on the current text.
 
 | provision | case | effect | note |
 |---|---|---|---|
 | CC, art. 1.580 | RE 1.167.478 (Tema 1053) | notReceived (unconfirmed) | Unconfirmed: the thesis preserves existing separations and does not say whether the one-year wait before converting them into divorce survives. EC 66/2010 removed the time limits from CF art. 226, § 6º. |
 | CC, art. 1.580, § 2º | RE 1.167.478 (Tema 1053) | notReceived (unconfirmed) | Unconfirmed: the thesis speaks of separação judicial, not of the two years of de facto separation this paragraph requires (EC 66/2010 removed that requirement from CF art. 226, § 6º). The reading already flags this unit. |
 | CC, art. 1.571, III | RE 1.167.478 (Tema 1053) | notReceived (unconfirmed) | Unconfirmed: separação judicial is no longer available, but the thesis preserves the status of people already separated, so this inciso may still describe how their conjugal society ended. |
+| CC, art. 66, § 1º | ADI 2.794 | struck | Superseded: the struck words gave the federal Ministério Público charge of foundations in the Federal District; Lei 13.151/2015 rewrote § 1º, and Planalto prints only the new text, so there is nothing left to flag. |
 | CC, art. 20 | ADI 4.815 | conforme | Biographies need no consent from the person portrayed. The text stays; Planalto has a "Vide ADIN 4815" note. |
 | CC, art. 21 | ADI 4.815 | conforme | Same ruling as for art. 20; the text stays. |
 | CC, art. 186 | ADI 7.055 and ADI 6.792 | conforme | A journalist is liable for news on public persons or matters of social interest only for intent or gross negligence. The text stays. |

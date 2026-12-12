@@ -126,5 +126,5 @@ one, and prohibition in none. Seriality means each world has at least one ideal 
 `consistent_iff` proves that the Boolean test accepts exactly the finite lists on one act
 that have a model on a serial frame. This theorem is independent of the statute.
 
-Run `lake env lean tools/axioms.lean` to inspect proof
+Run `lake build BrReview` followed by `lake env lean tools/axioms.lean` to inspect proof
 dependencies. The existing fault reports retain their original evidence labels.

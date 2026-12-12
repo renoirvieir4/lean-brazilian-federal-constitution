@@ -51,6 +51,11 @@ def main():
     holdings = load("data/cross-holdings.json", [])
     rejected = load("review/cross/rejected.json", [])
     cands = load("review/cross/input/candidates.json", {})
+    packages = load("audit/lake-manifest.json", {})["packages"]
+    pins = {p["url"].removesuffix(".git").split("/")[-1]: p["url"].removesuffix(".git") + "/blob/" + p["rev"]
+            for p in packages if p["type"] == "git"}
+    civil = pins["lean-brazilian-civil-code"] + "/BrLaw/Compatibility.lean"
+    penal = pins["lean-brazilian-criminal-code"] + "/BrPenal/Compatibility.lean"
     md = ["# The Civil Code and the criminal laws, checked against the Constitution", "",
           "Every unit in force of the Civil Code (Lei 10.406/2002) and of the criminal laws of "
           "[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code) (the Criminal "
@@ -60,10 +65,18 @@ def main():
           "with the same criteria and the same evidence standards. Vague wording is reported only where it is one of "
           "Lexifina's kinds (a circular or conflicting definition, a gap, a vacuous condition); a vague term alone is "
           "not a fault here.", "",
-          "The codes come from their own projects at the revisions pinned in `audit/lake-manifest.json` "
-          "([lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code), "
-          "[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code)); the Lean "
-          "library `BrCross` imports all three and proves what the words settle.", "",
+          "## Constitutional priority in Lean", "",
+          "The Constitution builds independently. Each code checks the [constitutional requirements](BrConst/Guarantees.lean) "
+          "during its own build. The separate [audit](audit/lake-manifest.json) checks both against this Constitution. "
+          "To reproduce it run `sh tools/build-cross.sh`.", "",
+          f"- The [civil proofs]({civil}) cover the public property bar and the urban and rural possession routes.",
+          f"- The [criminal proofs]({penal}) cover selected limits on punishment, the age bar and ordinary prescription.",
+          "- The [priority proof](BrConst/Compatibility.lean) keeps only constitutional forces when resolved rules "
+          "on the same issue conflict. [Examples and limits](CASES.md) explain how to select a comparison.", "",
+          f"[Lean checks](BrCross/Review.lean) that every one of the {len(rows)} entries below reaches its code's "
+          "`review` and `compatibility` queries. A matching finding prevents automatic approval. The findings preserve "
+          "the distinction between a reading and a recorded court decision. Confirming that the words are printed "
+          "does not settle their interpretation.", "",
           "## How it was done", "",
           f"1. **Every unit read.** {sum(len(b['articles']) for b in batches):,} code articles with a unit in force, in "
           f"{len(batches)} batches, each read against the whole Constitution by a first reader (Claude Haiku 5.5), with the "
@@ -128,11 +141,14 @@ def main():
            "The codes cite the Constitution five times, all in the criminal laws (the Civil Code cites it nowhere): CP, "
            "art. 121, § 2º, VII, a and b, and art. 129, § 12, I, a and b (arts. 142, 144, 131 and 132), and Lei 8.137/1990, "
            "art. 12, IV (art. 150, VI). Every unit cited exists and is in force (`constCitations_ok`, `BrCross/Refs.lean`).", ""]
-    other = [h for h in holdings if not (h.get("effect") in ("struck", "notReceived") and h.get("confirmed"))]
+    # A confirmed ruling can concern words already removed from the compilation.
+    counted = {(r["label"], r["path"], r["target_citation"]) for r in rows if r["basis"] == "mechanical"}
+    other = [h for h in holdings if (h["art"], h["path"], h["case"]) not in counted]
     if other:
         md += ["## Court decisions on the codes, not counted", "",
-               "Decisions that impose a reading of the words (interpretação conforme), uphold them, are pending, or could "
-               "not be confirmed from a source: the words stand, so they are not faults of the text.", "",
+               "These decisions concern superseded wording, require a specific reading (interpretação conforme), "
+               "uphold a provision or remain pending or unconfirmed. Each row records why it is outside the findings "
+               "on the current text.", "",
                "| provision | case | effect | note |", "|---|---|---|---|"]
         for h in other:
             md.append(f"| {G.cite(h['art'], h['path'])} | {h['case']} | {h['effect']}{'' if h.get('confirmed') else ' (unconfirmed)'} | "
