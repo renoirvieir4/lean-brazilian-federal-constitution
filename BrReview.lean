@@ -20,10 +20,16 @@ def forCode (src : Src) : List XFault :=
   crossFaults.filter fun f => f.src == src
 
 def covers (f : XFault) (label path : String) : Bool :=
-  f.label == label && (f.path == "" || f.path == path || path.startsWith (f.path ++ "/"))
+  f.label == label && (f.path == "" || f.path == path ||
+    (f.path.toList ++ ['/']).isPrefixOf path.toList)
 
 def forUnit (src : Src) (label path : String) : List XFault :=
   (forCode src).filter fun f => covers f label path
+
+-- Exact, nested and sibling matches must also reduce inside the kernel.
+example : (forUnit .penal "CP:112" "I").length = 1 ∧
+    (forUnit .penal "CP:112" "I/a").length = 1 ∧
+    (forUnit .penal "CP:112" "II").isEmpty = true := by decide +kernel
 
 def findings (src : Src) (code : List Application) : List XFault :=
   (forCode src).filter fun f => code.any fun a => covers f a.label a.path
