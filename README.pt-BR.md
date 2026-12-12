@@ -17,9 +17,12 @@ codificado em normas tipadas (direitos, deveres, competências, destinações de
 leitor e conferido por um segundo. Os defeitos são listados com a sua evidência, na forma dos relatórios da Lexifina, e
 com a sua origem: a Constituição como promulgada ou emendada, ou a compilação que a Presidência publica.
 
-Este é o terceiro projeto do tipo para o direito brasileiro, depois de
-[lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code) e
-[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code).
+**A Constituição é a referência dos dois códigos.** O [Código Civil](https://github.com/renoirvieir4/lean-brazilian-civil-code)
+e as [leis penais](https://github.com/renoirvieir4/lean-brazilian-criminal-code) importam esta biblioteca
+e provam a conformidade de regras selecionadas com as [garantias constitucionais](BrConst/Guarantees.lean).
+Em caso de conflito na mesma situação, [prevalece a regra constitucional](BrConst/Compatibility.lean).
+A compilação de `BrConst` independe dos códigos. A [auditoria conjunta](CROSSCHECK.md) é opcional
+e pode ser refeita com `sh tools/build-cross.sh`. Os pontos em revisão continuam identificados.
 
 *Read in English: [README.md](README.md).*
 

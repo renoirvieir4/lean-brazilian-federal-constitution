@@ -1,3 +1,4 @@
+import BrReview.Data
 import BrLaw
 import BrPenal
 import BrConst
@@ -8,16 +9,11 @@ import BrConst
 The Civil Code (`BrLaw.code`, labels as the Code numbers its articles: "1.240"), the criminal laws (`BrPenal.corpus`,
 labels qualified by the instrument: "CP:27", "L9613:17-D") and the Constitution with the ADCT and the amendments' own
 articles (`BrConst.corpus`: "CF:183", "ADCT:99", "EC103:20"), each from its own project at the revision pinned in
-`lake-manifest.json`. A cross-check fault or figure names its units by source, label and path; these functions read
+`audit/lake-manifest.json`. A cross-check fault or figure names its units by source, label and path; these functions read
 their words and status.
 -/
 
 namespace BrCross
-
-/-- Which corpus a unit is in. -/
-inductive Src where
-  | cc | penal | const
-  deriving Repr, DecidableEq, Inhabited
 
 def ccUnit? (label path : String) : Option BrLaw.Unit :=
   (BrLaw.code.find? (·.label == label)).bind (fun a => a.units.find? (·.path == path))

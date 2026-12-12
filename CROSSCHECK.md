@@ -2,7 +2,7 @@
 
 Every unit in force of the Civil Code (Lei 10.406/2002) and of the criminal laws of [lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code) (the Criminal Code and ten laws on white-collar, financial and organized crime) read against the Federal Constitution of 1988, the ADCT and the amendments' own articles, for the faults Lexifina reported in US law ([blog](https://lexifina.com/blog/logical-errors-in-us-law), [lean-us-law](https://github.com/lexifina/lean-us-law)), with the same criteria and the same evidence standards. Vague wording is reported only where it is one of Lexifina's kinds (a circular or conflicting definition, a gap, a vacuous condition); a vague term alone is not a fault here.
 
-The codes come from their own projects at the revisions pinned in `lake-manifest.json` ([lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code), [lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code)); the Lean library `BrCross` imports all three and proves what the words settle.
+The codes come from their own projects at the revisions pinned in `audit/lake-manifest.json` ([lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code), [lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code)); the Lean library `BrCross` imports all three and proves what the words settle.
 
 ## How it was done
 
@@ -44,7 +44,7 @@ The readings: 2,622 articles read; the first reading reported 31 findings, of wh
 Art. 1.249 gives the islands that form in 'correntes comuns ou particulares' (the non-public watercourses of the 1934 Water Code) to the riparian owners in front of them. The Constitution includes among the States' property every fluvial and lake island not belonging to the União (art. 26, III, with no reservation for private owners, unlike art. 26, II) and gives the União the fluvial islands in border zones (art. 20, IV), while art. 26, I makes all surface flowing waters State property. The same island cannot belong both to a riparian owner and to a State or the União; the Constitution prevails, and the Civil Code of 2002 (newer law) is unconstitutional as to those islands.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** high
-- **evidence:** reading; cross reading, batch cc-09 (found by the first reading, confirmed by the second); Lean value `X-CC-1f1447e4` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-09 (found by the first reading, confirmed by the second); Lean value `X-CC-1f1447e4` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 2. CC, art. 1.611 ⟷ CF, art. 227, § 6º
@@ -56,7 +56,7 @@ Art. 1.249 gives the islands that form in 'correntes comuns ou particulares' (th
 The code says a child born outside marriage whom one spouse has recognized may not live in the conjugal home without the other spouse's consent, while the same spouse's child born of an earlier marriage needs no such consent. Article 227, § 6 says children, whether or not born of the marriage relationship, have the same rights and qualifications, so where the other spouse refuses, the code and the Constitution cannot both be followed. The Constitution prevails, and as the Civil Code of 2002 is newer law, the provision is unconstitutional.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** high
-- **evidence:** reading; cross reading, batch cc-13 (found by the first reading, confirmed by the second); Lean value `X-CC-f95c721e` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-13 (found by the first reading, confirmed by the second); Lean value `X-CC-f95c721e` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 3. CC, art. 1.736, I ⟷ CF, art. 5º, I
@@ -68,7 +68,7 @@ The code says a child born outside marriage whom one spouse has recognized may n
 Article 1.736, I of the Civil Code lets married women excuse themselves from tutela, a legal duty that married men cannot escape on that ground. Article 5, I of the Constitution says men and women are equal in rights and obligations 'nos termos desta Constituição', and the only sex-based exemption the Constitution makes from a public duty (art. 143, § 2, military service in peacetime) does not reach tutela. Both cannot be followed: the code exempts women, by sex, from an obligation the Constitution makes equal. The Constitution prevails, and since the Code of 2002 is newer than it, the provision is unconstitutional.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** high
-- **evidence:** reading; cross reading, batch cc-14 (found by the first reading, confirmed by the second); Lean value `X-CC-fe9698d2` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-14 (found by the first reading, confirmed by the second); Lean value `X-CC-fe9698d2` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 4. CP, art. 201 ⟷ CF, art. 9º; CF, art. 9º, § 1º
@@ -82,7 +82,7 @@ Article 1.736, I of the Civil Code lets married women excuse themselves from tut
 CP 201 punishes taking part in a collective stoppage of work that interrupts a public work or a service of collective interest with detenção of six months to two years. It requires no violence or abuse, so it reaches an ordinary strike. CF 9 guarantees the right to strike and leaves its timing and aims to the workers. It lets the law only define essential services and provide for the community's urgent needs (§ 1) and punish abuses (§ 2). A peaceful strike by, say, a contractor's employees on a public work is therefore guaranteed by the Constitution and a crime under the code, and the separate limits for public servants and the military (CF 37 VII, 142 § 3 IV) do not reach those workers. The Constitution prevails, and since the Penal Code of 1940 is older law, CP 201 was not received as to strikes that are not abusive.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** high
-- **evidence:** reading; cross reading, batch penal-04 (found by the first reading, confirmed by the second); Lean value `X-P-dabd2dcb` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-04 (found by the first reading, confirmed by the second); Lean value `X-P-dabd2dcb` in `BrReview/Data.lean`
 - **origin:** law: the words are in Decreto-Lei nº 2.848/1940 as published in the DOU (cp1940-original.html)
 
 ### 5. CC, art. 1.580, § 2º ⟷ CF, art. 226, § 6º
@@ -94,7 +94,7 @@ CP 201 punishes taking part in a collective stoppage of work that interrupts a p
 Article 1.580, § 2 of the Civil Code lets divorce be requested in the case of proven de facto separation for more than two years, and its caput lets a judicial separation be converted into divorce only a year after it; the code has no other route to divorce. Article 226, § 6 of the Constitution, as worded by EC 66/2010, says civil marriage can be dissolved by divorce, having struck out the prior separation and the periods it used to require, and leaves no condition to the law, so a spouse without two years of de facto separation cannot follow both. The Constitution prevails: the code's period copied the earlier text of § 6 and was not received by the amendment, which is later than the Code of 2002, and divorce is granted without it in practice.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** medium
-- **evidence:** reading; cross reading, batch cc-12 (found by the first reading, confirmed by the second); Lean value `X-CC-cbb5e3a9` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-12 (found by the first reading, confirmed by the second); Lean value `X-CC-cbb5e3a9` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 6. CC, art. 108 ⟷ CF, art. 7º, IV
@@ -106,7 +106,7 @@ Article 1.580, § 2 of the Civil Code lets divorce be requested in the case of p
 CC 108 makes a public deed essential to transactions on real rights over immovables worth more than thirty times the minimum wage, so the reach of a legal requirement is pegged to the minimum wage and moves with every increase in it. CF 7, IV forbids linking the minimum wage to any purpose ('sendo vedada sua vinculação para qualquer fim'), and a threshold of validity is such a purpose, so the two cannot both be followed. The Constitution prevails and, the Code being of 2002, the link is unconstitutional; severity is medium because practice has applied the threshold since 2003 and the courts read the bar as one against indexing pay and obligations.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** medium
-- **evidence:** reading; cross reading, batch cc-01 (found by the first reading, confirmed by the second); Lean value `X-CC-e5fdb713` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-01 (found by the first reading, confirmed by the second); Lean value `X-CC-e5fdb713` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 7. CC, art. 732 ⟷ CF, art. 178
@@ -118,7 +118,7 @@ CC 108 makes a public deed essential to transactions on real rights over immovab
 CC 732 applies treaties and conventions to transport contracts only so far as they do not contradict the Civil Code, while CF 178 requires the law ordering transport to observe, for international transport, the agreements the Union has signed. Where an international convention departs from the Code (for example, the Montreal Convention's limits on the carrier's liability), the two cannot both be followed. The Constitution prevails, and the Code's priority clause (a 2002 law) is unconstitutional as applied to international transport; medium, because the Supreme Court has read art. 178 to give the conventions priority (RE 636.331, Tema 210) and practice follows.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** medium
-- **evidence:** reading; cross reading, batch cc-05 (added by the second reading, confirmed by a third); Lean value `X-CC-975271e4` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-05 (added by the second reading, confirmed by a third); Lean value `X-CC-975271e4` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 8. CP, art. 248 ⟷ CF, art. 5º, I; CF, art. 229; CF, art. 226, § 5º
@@ -134,7 +134,7 @@ CC 732 applies treaties and conventions to transport contracts only so far as th
 Article 248 punishes whoever entrusts a minor to another person 'sem ordem do pai, do tutor ou do curador', so the father's order takes the act outside the crime but the mother's does not. A mother who entrusts her own child, or anyone acting on her order, commits the crime as written. The Constitution makes men and women equal in rights and obligations (art. 5, I), gives the duty to raise and educate children to both parents (art. 229) and gives the rights and duties of a marriage equally to husband and wife (art. 226, § 5). It makes no exception for parental authority. The Constitution prevails, and this 1940 wording is not received insofar as it gives effect to the father's order alone. Doctrine reads 'pai' as either parent, so the conflict is settled in practice.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** medium
-- **evidence:** reading; cross reading, batch penal-05 (found by the first reading, confirmed by the second); Lean value `X-P-cefbb0c4` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-05 (found by the first reading, confirmed by the second); Lean value `X-P-cefbb0c4` in `BrReview/Data.lean`
 - **origin:** law: the words are in Decreto-Lei nº 2.848/1940 as published in the DOU (cp1940-original.html)
 
 ### 9. CP, art. 45, § 1º ⟷ CF, art. 7º, IV
@@ -146,7 +146,7 @@ Article 248 punishes whoever entrusts a minor to another person 'sem ordem do pa
 CP 45 § 1º, in the wording of Lei 9.714 of 25 November 1998, fixes the prestação pecuniária at no less than one and no more than 360 minimum wages, so the penalty's range is tied to the minimum wage. CF 7, IV forbids the minimum wage's 'vinculação para qualquer fim', and the Constitution itself calls values that follow the minimum wage 'vinculados ao salário-mínimo' (EC 103, art. 11 § 3º), so both cannot be followed. The Constitution prevails, and since the provision is newer than 5 October 1988 it is unconstitutional on this point. Severity is medium because courts read the ban as aimed only at the minimum wage's use as an economic indexer (SV 4), and practice applies the range.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** medium
-- **evidence:** reading; cross reading, batch penal-01 (found by the first reading, confirmed by the second); Lean value `X-P-2bf3d21a` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-01 (found by the first reading, confirmed by the second); Lean value `X-P-2bf3d21a` in `BrReview/Data.lean`
 - **origin:** law: the words are in Lei nº 9.714, de 1998 (gave the unit its words) (l9714.htm)
 
 ### 10. CP, art. 49, § 1º ⟷ CF, art. 7º, IV
@@ -158,7 +158,7 @@ CP 45 § 1º, in the wording of Lei 9.714 of 25 November 1998, fixes the presta�
 CP 49 § 1º, from the 1984 reform, fixes the dia-multa at no less than one thirtieth and no more than five times the highest monthly minimum wage in force when the fact was committed, so the scale of penal fines is pegged to the minimum wage. CF 7, IV forbids the minimum wage's 'vinculação para qualquer fim', and the Constitution itself calls values that follow the minimum wage 'vinculados ao salário-mínimo' (EC 103, art. 11 § 3º), so both cannot be followed. The Constitution prevails, and the provision, older than 5 October 1988, is not received on this point. Severity is medium because courts read the ban as aimed only at indexation (SV 4) and practice applies the provision.
 
 - **kind:** `contradiction`, shape `two rules`; **severity:** medium
-- **evidence:** reading; cross reading, batch penal-01 (found by the first reading, confirmed by the second); Lean value `X-P-355920b3` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-01 (found by the first reading, confirmed by the second); Lean value `X-P-355920b3` in `BrReview/Data.lean`
 - **origin:** law: the words are in Lei nº 7.209, de 1984 (gave the unit its words) (l7209.htm)
 
 **Considered and rejected** (one reading reported it; the reading that settled it rejected it):
@@ -214,7 +214,7 @@ None: no candidate meets the criteria once read against the words.
 Lei 1.521, art. 10, § 1 sets a ten-day limit for police acts, 'inquérito ou processo iniciado por portaria', assuming that a criminal process for contravenções and crimes against the economia popular can begin with a police portaria (the old procedimento judicialiforme). CF 129, I gives the Ministério Público the private power to bring the public criminal action, so no such process can begin by portaria and that branch never applies. The Constitution prevails and, Lei 1.521 being older than 1988, the branch was not received; the inquérito branch still applies, so the severity is low.
 
 - **kind:** `vacuousCondition`, shape `never applies`; **severity:** low
-- **evidence:** reading; cross reading, batch penal-10 (added by the second reading, confirmed by a third); Lean value `X-P-7e68232d` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-10 (added by the second reading, confirmed by a third); Lean value `X-P-7e68232d` in `BrReview/Data.lean`
 - **origin:** law: the words are in Lei nº 1.521/1951 as published in the DOU (l1521-original.html)
 
 ## Gaps
@@ -230,7 +230,7 @@ Lei 1.521, art. 10, § 1 sets a ten-day limit for police acts, 'inquérito ou pr
 CC 1.237 gives what remains of the auction price of an unclaimed lost thing to the Município where it was found, but CF 32 forbids dividing the Distrito Federal into Municípios. A thing found in the DF therefore falls under no branch, although the rule plainly means to cover every lost thing (the code names the DF beside the Município in arts. 1.276 and 1.822). The Constitution's structure stands, and the rule has to be read to give the remnant to the DF, which holds the municipal competences under CF 32, § 1; low, because analogy fills it.
 
 - **kind:** `gap`, shape `case covered by no branch`; **severity:** low
-- **evidence:** reading; cross reading, batch cc-09 (added by the second reading, confirmed by a third); Lean value `X-CC-e8d697fb` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-09 (added by the second reading, confirmed by a third); Lean value `X-CC-e8d697fb` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 13. CC, art. 1.597, II ⟷ CF, art. 226, § 6º
@@ -242,7 +242,7 @@ CC 1.237 gives what remains of the auction price of an unclaimed lost thing to t
 CC 1.597, II presumes that children born within 300 days after the end of the conjugal society were conceived in the marriage, but lists only death, judicial separation, nullity and annulment as the ways it ends. When the code was written, divorce required a prior judicial separation or two years apart; since EC 66/2010, CF 226, § 6 lets a marriage be dissolved by divorce with no prior separation. A child conceived in the marriage and born within 300 days after such a divorce therefore falls under no branch, although the presumption plainly exists for that case. The Constitution's divorce rule stands, and the presumption has to be read to reach divorce; low, because analogy fills it.
 
 - **kind:** `gap`, shape `case covered by no branch`; **severity:** low
-- **evidence:** reading; cross reading, batch cc-12 (found by the first reading, rejected by the second, confirmed by a third); Lean value `X-CC-070f5a52` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-12 (found by the first reading, rejected by the second, confirmed by a third); Lean value `X-CC-070f5a52` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 14. CC, art. 198, II ⟷ CF, art. 18; CF, art. 32
@@ -256,7 +256,7 @@ CC 1.597, II presumes that children born within 300 days after the end of the co
 CC 198, II stops prescription from running against those absent from the country on public service of the União, the Estados or the Municípios. CF 18 makes the Distrito Federal a fourth autonomous entity of the federation, and CF 32 forbids dividing it into Municípios, so it is neither a State nor a Município, and a DF servant abroad on DF service falls outside every term of the list, although the rule's purpose plainly reaches him. The Constitution does not itself require the suspension, so this is a gap rather than a contradiction. It is filled by analogy, and the code itself names the DF separately in CC 41, II, so the severity is low.
 
 - **kind:** `gap`, shape `case covered by no branch`; **severity:** low
-- **evidence:** reading; cross reading, batch cc-02 (found by the first reading, confirmed by the second); Lean value `X-CC-e7147dd5` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch cc-02 (found by the first reading, confirmed by the second); Lean value `X-CC-e7147dd5` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 **Considered and rejected** (one reading reported it; the reading that settled it rejected it):
@@ -276,7 +276,7 @@ CC 198, II stops prescription from running against those absent from the country
 CP 181, II still describes kinship as 'legítimo ou ilegítimo', a classification of filiation by legitimacy. CF 227, § 6 gives all children the same rights and qualifications and forbids any discriminatory designation relating to filiation, which abolished that category in 1988. The Constitution prevails and the 1940 designation was not received. The rule's meaning is unaffected, since it reaches every ascendant and descendant, so the severity is low.
 
 - **kind:** `staleName`, shape `abolished name`; **severity:** low
-- **evidence:** reading; cross reading, batch penal-04 (added by the second reading, confirmed by a third); Lean value `X-P-60dcd0cc` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-04 (added by the second reading, confirmed by a third); Lean value `X-P-60dcd0cc` in `BrReview/Data.lean`
 - **origin:** law: the words are in Decreto-Lei nº 2.848/1940 as published in the DOU (cp1940-original.html)
 
 ### 16. CP, art. 182, II ⟷ CF, art. 227, § 6º
@@ -288,7 +288,7 @@ CP 181, II still describes kinship as 'legítimo ou ilegítimo', a classificatio
 CP 182, II still qualifies the sibling as 'legítimo ou ilegítimo', a designation of filiation by legitimacy. CF 227, § 6 gives all children the same rights and qualifications and forbids any discriminatory designation relating to filiation, so the Constitution prevails and the 1940 designation was not received. The rule still reaches every sibling, so its meaning is clear and the severity is low.
 
 - **kind:** `staleName`, shape `abolished name`; **severity:** low
-- **evidence:** reading; cross reading, batch penal-04 (added by the second reading, confirmed by a third); Lean value `X-P-9aba0874` in `BrCross/Faults.lean`
+- **evidence:** reading; cross reading, batch penal-04 (added by the second reading, confirmed by a third); Lean value `X-P-9aba0874` in `BrReview/Data.lean`
 - **origin:** law: the words are in Decreto-Lei nº 2.848/1940 as published in the DOU (cp1940-original.html)
 
 ## Held unconstitutional or not received (outdated)
@@ -302,7 +302,7 @@ CP 182, II still qualifies the sibling as 'legítimo ou ilegítimo', a designati
 The thesis says separação judicial no longer exists as an autonomous institution after EC 66/2010, so the action this caput creates is gone. The thesis names the institution, not this article number.
 
 - **kind:** `heldUnconstitutional`, shape `notReceived`; **severity:** high
-- **evidence:** mechanical; court holdings (RE 1.167.478 (Tema 1053); https://juris.damasio.com.br/temas/stf/1053, https://www.migalhas.com.br/quentes/396622/stf-separacao-judicial-nao-e-requisito-para-o-divorcio-veja-tese); Lean value `X-CC-H-b96e11` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (RE 1.167.478 (Tema 1053); https://juris.damasio.com.br/temas/stf/1053, https://www.migalhas.com.br/quentes/396622/stf-separacao-judicial-nao-e-requisito-para-o-divorcio-veja-tese); Lean value `X-CC-H-b96e11` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 18. CC, art. 1.574 ⟷ RE 1.167.478 (Tema 1053)
@@ -312,7 +312,7 @@ The thesis says separação judicial no longer exists as an autonomous instituti
 The thesis says separação judicial no longer exists as an autonomous institution after EC 66/2010, so separation by mutual consent after one year of marriage is gone. The thesis names the institution, not this article number.
 
 - **kind:** `heldUnconstitutional`, shape `notReceived`; **severity:** high
-- **evidence:** mechanical; court holdings (RE 1.167.478 (Tema 1053); https://juris.damasio.com.br/temas/stf/1053, https://www.migalhas.com.br/quentes/396622/stf-separacao-judicial-nao-e-requisito-para-o-divorcio-veja-tese); Lean value `X-CC-H-070220` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (RE 1.167.478 (Tema 1053); https://juris.damasio.com.br/temas/stf/1053, https://www.migalhas.com.br/quentes/396622/stf-separacao-judicial-nao-e-requisito-para-o-divorcio-veja-tese); Lean value `X-CC-H-070220` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 19. CC, art. 1.790 ⟷ RE 878.694 (Tema 809) and RE 646.721 (Tema 498)
@@ -322,7 +322,7 @@ The thesis says separação judicial no longer exists as an autonomous instituti
 The separate succession rules for a companion in art. 1.790 were declared unconstitutional; companions inherit under art. 1.829 like spouses. Planalto prints only a "Vide" note and keeps the caput and incisos I to IV in force.
 
 - **kind:** `heldUnconstitutional`, shape `struck`; **severity:** high
-- **evidence:** mechanical; court holdings (RE 878.694 (Tema 809) and RE 646.721 (Tema 498); https://juris.damasio.com.br/temas/stf/809, https://juris.damasio.com.br/temas/stf/498); Lean value `X-CC-H-206400` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (RE 878.694 (Tema 809) and RE 646.721 (Tema 498); https://juris.damasio.com.br/temas/stf/809, https://juris.damasio.com.br/temas/stf/498); Lean value `X-CC-H-206400` in `BrReview/Data.lean`
 - **origin:** law: the unit's words are in the text as enacted in 2002 (DOU, Câmara transcription)
 
 ### 20. CP, art. 112, I ⟷ ARE 848.107 (Tema 788)
@@ -332,7 +332,7 @@ The separate succession rules for a companion in art. 1.790 were declared uncons
 The Court held the words "para a acusação" in art. 112, I not received by the Constitution: the time limit for enforcing the sentence runs only from the final judgment for both parties. Planalto still prints the words without a note.
 
 - **kind:** `heldUnconstitutional`, shape `notReceived`; **severity:** high
-- **evidence:** mechanical; court holdings (ARE 848.107 (Tema 788); https://informativos.trilhante.com.br/principais-julgados/direito-penal-2023/stf-are-848107-df, https://juris.damasio.com.br/temas/stf/788); Lean value `X-P-H-d12e19` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (ARE 848.107 (Tema 788); https://informativos.trilhante.com.br/principais-julgados/direito-penal-2023/stf-are-848107-df, https://juris.damasio.com.br/temas/stf/788); Lean value `X-P-H-d12e19` in `BrReview/Data.lean`
 - **origin:** law: the words are in Lei nº 7.209, de 1984 (gave the unit its words) (l7209.htm)
 
 ### 21. CP, art. 181 ⟷ ADPF 1.185 and ADPF 1.241
@@ -342,7 +342,7 @@ The Court held the words "para a acusação" in art. 112, I not received by the 
 The whole of art. 181 (exemption from punishment for property crimes against a spouse or relative) was held not received, with effect only from the end of the judgment (merits 12 Nov 2026, modulation concluded 18 Nov 2026, DOU 24 Nov 2026). Planalto still prints the article in force; incisos I and II fall with the caput.
 
 - **kind:** `heldUnconstitutional`, shape `notReceived`; **severity:** high
-- **evidence:** mechanical; court holdings (ADPF 1.185 and ADPF 1.241; https://legis.senado.leg.br/norma/44460170, https://legis.senado.leg.br/norma/44460132); Lean value `X-P-H-e5476d` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (ADPF 1.185 and ADPF 1.241; https://legis.senado.leg.br/norma/44460170, https://legis.senado.leg.br/norma/44460132); Lean value `X-P-H-e5476d` in `BrReview/Data.lean`
 - **origin:** law: the words are in Decreto-Lei nº 2.848/1940 as published in the DOU (cp1940-original.html)
 
 ### 22. CP, art. 182 ⟷ ADPF 1.185 and ADPF 1.241
@@ -352,7 +352,7 @@ The whole of art. 181 (exemption from punishment for property crimes against a s
 Art. 182 (prosecution only on the victim's request for property crimes against a separated spouse, sibling, uncle or nephew) was held not received by extension (arrastamento) of the ruling on art. 181, with effect only from the end of the judgment. Planalto still prints it in force; incisos I to III fall with the caput.
 
 - **kind:** `heldUnconstitutional`, shape `notReceived`; **severity:** high
-- **evidence:** mechanical; court holdings (ADPF 1.185 and ADPF 1.241; https://legis.senado.leg.br/norma/44460170, https://legis.senado.leg.br/norma/44460132); Lean value `X-P-H-89bafc` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (ADPF 1.185 and ADPF 1.241; https://legis.senado.leg.br/norma/44460170, https://legis.senado.leg.br/norma/44460132); Lean value `X-P-H-89bafc` in `BrReview/Data.lean`
 - **origin:** law: the words are in Decreto-Lei nº 2.848/1940 as published in the DOU (cp1940-original.html)
 
 ### 23. CP, art. 273, § 1º-B, I ⟷ RE 979.962 (Tema 1003)
@@ -362,7 +362,7 @@ Art. 182 (prosecution only on the victim's request for property crimes against a
 Struck without reduction of text: the penalty of 10 to 15 years may not be applied to the case in § 1º-B, I (product without registration); the original penalty of 1 to 3 years applies instead. The thesis was widened to all the verbs of § 1º-B, I on embargos de declaração (virtual session 2 to 12 June 2023).
 
 - **kind:** `heldUnconstitutional`, shape `struck`; **severity:** high
-- **evidence:** mechanical; court holdings (RE 979.962 (Tema 1003); https://informativos.trilhante.com.br/temas-stf/tema-1003-stf, https://informativos.trilhante.com.br/principais-julgados/direito-penal-2021/stf-re-979962-rs); Lean value `X-P-H-6e98bb` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (RE 979.962 (Tema 1003); https://informativos.trilhante.com.br/temas-stf/tema-1003-stf, https://informativos.trilhante.com.br/principais-julgados/direito-penal-2021/stf-re-979962-rs); Lean value `X-P-H-6e98bb` in `BrReview/Data.lean`
 - **origin:** law: the words are in Lei nº 9.677, de 1998 (gave the unit its words) (l9677.htm)
 
 ### 24. Lei 9.613/1998, art. 17-D ⟷ ADI 4.911
@@ -372,7 +372,7 @@ Struck without reduction of text: the penalty of 10 to 15 years may not be appli
 The automatic removal from office of a public servant who is formally accused of money laundering was declared unconstitutional in full. Planalto prints only a "Vide ADIN 4911" note beside a text shown in force.
 
 - **kind:** `heldUnconstitutional`, shape `struck`; **severity:** high
-- **evidence:** mechanical; court holdings (ADI 4.911; https://legis.senado.leg.br/norma/32953490, https://www.migalhas.com.br/quentes/336732/stf-julga-inconstitucional-afastamento-automatico-de-servidor-investigado-na-lei-de-lavagem); Lean value `X-P-H-91bb6b` in `BrCross/Faults.lean`
+- **evidence:** mechanical; court holdings (ADI 4.911; https://legis.senado.leg.br/norma/32953490, https://www.migalhas.com.br/quentes/336732/stf-julga-inconstitucional-afastamento-automatico-de-servidor-investigado-na-lei-de-lavagem); Lean value `X-P-H-91bb6b` in `BrReview/Data.lean`
 - **origin:** law: the words are in Lei nº 12.683, de 2012 (gave the unit its words) (l12683.htm)
 
 ## What the kernel proves agrees
@@ -454,6 +454,6 @@ Decisions that impose a reading of the words (interpretação conforme), uphold 
 ## Files
 
 - `results/cross/faults.csv`, `faults.jsonl`, `logical.csv`: the faults in Lexifina's columns (`results/SCHEMA.md`), with `code` (cc or penal); `target_citation` is the constitutional unit in conflict, or the court decision.
-- `BrCross/Faults.lean`: every fault as a Lean value; `BrCross/Figures.lean`, `BrCross/Refs.lean`: the agreements proved.
+- `BrReview/Data.lean`: every fault as a Lean value. `BrCross/Faults.lean` checks the sources. `BrCross/Figures.lean`, `BrCross/Refs.lean`: the agreements proved.
 - `review/cross/`: the specification (`SPEC.md`, `REVIEW.md`), the batches (`input/`), the first reading (`out/`), the second (`review/`), the third (`third.json`), the findings rejected (`rejected.json`).
 - `data/cross-holdings.json`: the court decisions researched, with sources.

@@ -73,4 +73,28 @@ example : audit [.missing "scope", .ok .permission, .ok .prohibition] = .ok fals
 example : audit [.review "scope", .ok .permission] = .review "scope" := by decide
 example : audit [.blocked "exception", .ok .prohibition] = .ok true := by decide
 
+-- One issue at a time. Contradictions in either layer leave no path
+-- for the lower rule to override a constitutional decision.
+private def compareLayers := Compatibility.resolve (ρ := String) (σ := String)
+
+example : compareLayers [.ok .prohibition] [.ok .permission] false =
+    ⟨.displaced, [.prohibition]⟩ := by decide
+example : compareLayers [.ok .permission] [.ok .prohibition] false =
+    ⟨.displaced, [.permission]⟩ := by decide
+example : compareLayers [.ok .duty] [.ok .permission] false =
+    ⟨.compatible, [.duty, .permission]⟩ := by decide
+example : compareLayers [.ok .duty] [.ok .duty] true = ⟨.review, [.duty]⟩ := by decide
+example : compareLayers [.blocked "scope"] [.ok .permission] false =
+    ⟨.noConstitutionalRule, []⟩ := by decide
+example : compareLayers [.ok .permission] [] false =
+    ⟨.noCodeRule, [.permission]⟩ := by decide
+example : compareLayers [.missing "evidence"] [.ok .permission] false =
+    ⟨.unresolvedConstitution, []⟩ := by decide
+example : compareLayers [.ok .duty, .ok .prohibition] [.ok .duty] false =
+    ⟨.unresolvedConstitution, []⟩ := by decide
+example : compareLayers [.ok .permission] [.review "scope"] false =
+    ⟨.unresolvedCode, [.permission]⟩ := by decide
+example : compareLayers [.ok .permission] [.ok .prohibition, .ok .permission] false =
+    ⟨.unresolvedCode, [.permission]⟩ := by decide
+
 end BrConst.Cases.Tests

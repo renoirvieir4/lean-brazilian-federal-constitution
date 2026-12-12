@@ -1,3 +1,4 @@
+import BrReview
 import BrConst
 -- Every headline theorem, with the axioms it depends on. `decide +kernel` proofs depend on none; `simp` and `omega`
 -- proofs on propext, Quot.sound and Classical.choice at most.
@@ -64,3 +65,10 @@ import BrConst
 #print axioms BrConst.Cases.Municipality.within_limit_iff
 #print axioms BrConst.Cases.Municipality.payroll_iff
 #print axioms BrConst.Cases.Municipality.unresolved
+#print axioms BrConst.Compatibility.compatible_iff
+#print axioms BrConst.Compatibility.priority
+#print axioms BrConst.Compatibility.conflict
+#print axioms BrConst.Guarantees.figures
+#print axioms BrConst.Guarantees.quotes
+#print axioms BrReview.compatible_clear
+#print axioms BrReview.constitutional_sources

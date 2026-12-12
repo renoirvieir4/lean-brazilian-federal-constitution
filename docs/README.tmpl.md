@@ -17,9 +17,12 @@ brackets of arts. 29 and 29-A are checked value by value at every boundary. Ever
 Faults are listed with their evidence, in the form of Lexifina's reports, and with where they come from: the
 Constitution as promulgated or amended, or the compilation the Presidency publishes.
 
-This is the third project of its kind for Brazilian law, after
-[lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code) and
-[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code).
+**The Constitution governs both code projects.** The [Civil Code](https://github.com/renoirvieir4/lean-brazilian-civil-code)
+and the [criminal laws](https://github.com/renoirvieir4/lean-brazilian-criminal-code) import this library
+and prove selected rules against its [constitutional guarantees](BrConst/Guarantees.lean).
+[Constitutional priority](BrConst/Compatibility.lean) resolves a direct conflict on the same issue.
+`BrConst` builds independently. Run `sh tools/build-cross.sh` for the optional [combined audit](CROSSCHECK.md),
+which preserves unresolved findings for review.
 
 *Leia em português: [README.pt-BR.md](README.pt-BR.md).*
 

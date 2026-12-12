@@ -7,7 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 bad = []
-for f in sorted((ROOT / "BrConst").rglob("*.lean")) + [ROOT / "BrConst.lean"]:
+files = []
+for lib in ("BrConst", "BrReview", "BrCross"):
+    files.extend(sorted((ROOT / lib).rglob("*.lean")))
+    files.append(ROOT / (lib + ".lean"))
+for f in files:
     s = f.read_text(encoding="utf-8")
     s = re.sub(r'"(?:[^"\\]|\\.)*"', '""', s)          # string literals
     s = re.sub(r"/-.*?-/", "", s, flags=re.S)           # block and doc comments

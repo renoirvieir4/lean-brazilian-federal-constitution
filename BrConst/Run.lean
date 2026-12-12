@@ -1,15 +1,10 @@
-import Lean.Data.Json
+import BrConst.CaseJson
 import BrConst.Cases.Tests
 
 /-! Run `lake exe cases` for samples or pass one JSON query. -/
 
 open Lean BrConst BrConst.Cases BrConst.Reasoning
 
-deriving instance FromJson, ToJson for Judgment
-deriving instance FromJson, ToJson for Deontic.Force
-deriving instance ToJson for Result
-deriving instance FromJson, ToJson for Catalog.Application
-deriving instance ToJson for Catalog.Reason
 deriving instance FromJson, ToJson for Legislation.Quorum
 deriving instance FromJson, ToJson for Legislation.House
 deriving instance FromJson, ToJson for Legislation.Sponsor
@@ -31,6 +26,7 @@ inductive Query where
   | municipality (population priorBase chamberRevenue : Nat)
   | catalog (label path : String)
   | audit : List Catalog.Application → Query
+  | priority (constitution code : List Deontic.Force)
   | consistent : List Deontic.Force → Query
   deriving FromJson, ToJson
 
@@ -51,6 +47,8 @@ def answer : Query → Json
   | .audit applications =>
     let ds := applications.map Catalog.evaluate
     Json.mkObj [("decisions", toJson ds), ("consistent", toJson (audit ds))]
+  | .priority higher lower =>
+    toJson (Compatibility.resolve (ρ := String) (σ := String) (higher.map .ok) (lower.map .ok) false)
   | .consistent fs => toJson (Deontic.consistent fs)
 
 def samples : List Query :=
@@ -62,6 +60,7 @@ def samples : List Query :=
       partyMember := some true, literate := some true, withinKinshipBar := .denied },
    .military 10, .municipality 100000 1000000 50000,
    .catalog "CF:60" "p1", .audit [⟨"CF:60", "p1", 0, some .affirmed, some .denied⟩],
+   .priority [.prohibition] [.permission],
    .consistent [.duty, .permission]]
 
 /-- Require the full printed shape. Reject unrecognized fields and

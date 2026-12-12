@@ -11,12 +11,16 @@ Everything the repository states can be rebuilt from the official pages it read.
    Chamber of Deputies' transcriptions) and, in `data/source2/ec-dou/`, the DOU text of the amendments each fault was
    checked against. The SHA-256 of every page read is recorded in `data/corpus.json`. To read the pages afresh, fetch the
    URLs listed in `tools/parse.py` (`INSTRUMENTS`); a newer compilation will differ where the Constitution has changed.
-3. **Build everything:** `sh tools/build-all.sh`. It parses the pages, resolves the citations, gathers the faults, writes the Lean files, builds them (the kernel re-proves every list and table), checks that no
+3. **Build the Constitution** with `sh tools/build-all.sh`. It parses the pages, resolves the citations, gathers the faults, writes the Lean files, builds them (the kernel re-proves every list and table), checks that no
    proof uses `sorry`, `admit` or `native_decide`, prints the axioms of every headline theorem, and writes the reports
    (`results/`, `REPORT.md`, `LOGIC.md`) and the READMEs, whose numbers all come from `results/`. The kernel also reads
    the shares, schedules, ages, quorums and bracket tables of `BrConst/Quantities.lean` from the words.
    The same script runs `lake test` and `lake env lean examples/Cases.lean` to check the
    [executable models](CASES.md) and examples.
+   The `BrConst` library has no code dependencies. To rebuild the optional combined audit, run
+   `sh tools/build-cross.sh`. The separate package in `audit/` uses this local Constitution and fetches
+   the two code revisions in `audit/lake-manifest.json`. It regenerates `BrReview/Data.lean` and the
+   report and checks the quotations in all three sources with `lake -d audit build BrCross`.
 4. **The readings** (the typed rules, the faults found by reading, the logic sweep) are data in `review/`: the specs
    the readers followed (`review/rules/SPEC.md`, `REVIEW.md`, `FOCUS.md`; `review/logic/SPEC.md`, `REVIEW.md`),
    their inputs, their outputs and the second readers' logs. To re-run one, give a reader the spec and the input file;

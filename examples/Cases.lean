@@ -28,3 +28,9 @@ def proposal : Legislation.Proposal := {
 #eval Reasoning.audit (ρ := String) [.ok .permission, .review "exception"]
 #eval Reasoning.audit (ρ := String) [.ok .duty, .ok .prohibition]
 #check Deontic.consistent_iff
+
+-- Two hypothetical layers on the same issue. Only the prohibition controls.
+#eval Compatibility.resolve (ρ := String) (σ := String) [.ok .prohibition] [.ok .permission] false
+#check Compatibility.priority
+#check Compatibility.compatible_iff
+#check Guarantees.figures

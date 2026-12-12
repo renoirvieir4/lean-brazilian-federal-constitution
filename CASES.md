@@ -16,6 +16,35 @@ or use `lake exe cases -` to read a single object from standard input. Include t
 in the example. Supply `null` for an unknown optional fact. A judgment is `"affirmed"`,
 `"denied"` or `"pending"`. Invalid requests exit with a nonzero status.
 
+## Constitutional priority
+
+`BrConst` has no dependency on either code. Both code projects use the same [logic](BrConst/Deontic.lean)
+and [priority rule](BrConst/Compatibility.lean). Try a hypothetical conflict on one act.
+
+```sh
+lake exe cases '{"priority":{"constitution":["prohibition"],"code":["permission"]}}'
+```
+
+The result is `displaced`. Only the constitutional prohibition controls. This example assumes
+the forces are already active. The codes' `compatibility` queries evaluate actual citations,
+conditions and exceptions and consult [recorded findings](BrReview/Data.lean). The caller must
+identify the same actor, act, time and context. Modal consistency alone cannot settle interpretation.
+
+| Status | Effect on this issue |
+|---|---|
+| `compatible` | Both layers are resolved, active and jointly realizable. No finding matches. |
+| `displaced` | The resolved layers conflict. Only the constitutional forces control. |
+| `review` | A recorded finding requires checking its scope, including any court ruling. |
+| `unresolvedConstitution` or `unresolvedCode` | A layer is internally inconsistent or has an open premise. |
+| `noConstitutionalRule` or `noCodeRule` | A layer has no active rule. There is no positive comparison. |
+
+`compatible_iff`, `priority` and `conflict` prove these conditions for arbitrary decision lists.
+[Guarantees.lean](BrConst/Guarantees.lean) specifies additional requirements for urban and rural
+possession, criminal liability and ordinary prescription. The code projects prove the corresponding
+properties during their own builds. The [combined audit](CROSSCHECK.md) checks citations against the
+two code revisions pinned in [the audit manifest](audit/lake-manifest.json). Run `sh tools/build-cross.sh`
+to regenerate it. The audit checks textual evidence and keeps the readings and holdings distinct.
+
 ## What runs
 
 | Query | Inputs and scope | Checked property |
@@ -34,8 +63,7 @@ resignation, the separate military rule and complementary legislation need their
 
 `priorBase` is the previous year's revenue base defined by art. 29-A. `chamberRevenue`
 is the chamber's own revenue for payroll. The seat count is a maximum. Literal bracket
-overlaps produce the matching paths and a gap requires review. The existing `BrCross`
-checks continue to use the two revisions pinned in the Lake manifest.
+overlaps produce the matching paths and a gap requires review.
 
 These are bounded readings of the repository's pinned text. The caller supplies evidence,
 dates already reduced to the stated units, legal classifications and any required judgments.
@@ -98,6 +126,5 @@ one, and prohibition in none. Seriality means each world has at least one ideal 
 `consistent_iff` proves that the Boolean test accepts exactly the finite lists on one act
 that have a model on a serial frame. This theorem is independent of the statute.
 
-The reasoning modules live under the project's own namespace so each repository builds
-with its existing dependencies. Run `lake env lean tools/axioms.lean` to inspect proof
+Run `lake env lean tools/axioms.lean` to inspect proof
 dependencies. The existing fault reports retain their original evidence labels.

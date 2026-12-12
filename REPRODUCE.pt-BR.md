@@ -11,13 +11,17 @@ Tudo o que o repositório afirma pode ser refeito a partir das páginas oficiais
    Câmara dos Deputados) e, em `data/source2/ec-dou/`, o texto no DOU das emendas com que cada defeito foi conferido. O
    SHA-256 de cada página está em `data/corpus.json`. Para ler as páginas de novo, baixe as URLs listadas em
    `tools/parse.py` (`INSTRUMENTS`); uma compilação mais nova vai diferir onde a Constituição mudou.
-3. **Compile tudo:** `sh tools/build-all.sh`. Ele analisa as páginas, resolve as remissões, reúne os
+3. **Compile a Constituição** com `sh tools/build-all.sh`. Ele analisa as páginas, resolve as remissões, reúne os
    defeitos, escreve os arquivos Lean, compila-os (o núcleo reprova cada lista e tabela), confere que nenhuma prova usa
    `sorry`, `admit` ou `native_decide`, lista os axiomas de cada teorema principal e escreve os relatórios (`results/`,
    `REPORT.md`, `LOGIC.md`) e os READMEs, cujos números vêm todos de `results/`. O núcleo também lê do texto as
    partilhas, cronogramas, idades, quóruns e faixas de `BrConst/Quantities.lean`.
    O mesmo script executa `lake test` e `lake env lean examples/Cases.lean` para verificar os
    [modelos executáveis](CASES.md) e os exemplos.
+   A biblioteca `BrConst` não depende dos códigos. Para refazer a auditoria conjunta, use
+   `sh tools/build-cross.sh`. O pacote em `audit/` importa a Constituição local e baixa os dois códigos
+   nas revisões de `audit/lake-manifest.json`. O script regenera `BrReview/Data.lean` e o relatório
+   e verifica as citações nos três textos com `lake -d audit build BrCross`.
 4. **As leituras** (as normas tipadas, os defeitos achados por leitura, a varredura lógica) são dados em `review/`: as
    especificações que os leitores seguiram (`review/rules/SPEC.md`, `REVIEW.md`, `FOCUS.md`; `review/logic/SPEC.md`,
    `REVIEW.md`), suas entradas, suas saídas e os registros da segunda leitura. Para refazer uma, dê a um leitor a

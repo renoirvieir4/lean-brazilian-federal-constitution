@@ -21,7 +21,7 @@ python3 -I tools/audit_units.py > /dev/null
 # the text index and the search page
 python3 -I tools/index.py
 # proofs
-lake build BrConst
+lake build BrConst BrReview BrReview.Json
 lake test
 lake env lean examples/Cases.lean
 python3 -I tools/no_sorry.py
@@ -31,11 +31,5 @@ python3 -I tools/results.py > /dev/null
 python3 -I tools/report.py > /dev/null
 python3 -I tools/logic_report.py
 python3 -I tools/report_md.py
-# the cross-check of the Civil Code and the criminal laws against the Constitution (CROSSCHECK.md)
-python3 -I tools/cross_harvest.py > /dev/null
-python3 -I tools/cross_gen.py
-lake build BrCross
-python3 -I tools/cross_origin.py > /dev/null
-python3 -I tools/cross_report.py
 python3 -I tools/readme_render.py
 echo "BUILD-ALL DONE"

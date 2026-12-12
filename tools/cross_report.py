@@ -39,7 +39,7 @@ def finding(r, n):
     md += [r["explanation"], "",
            f"- **kind:** `{r['kind']}`" + (f", shape `{r['shape']}`" if r["shape"] else "") + f"; **severity:** {r['severity']}",
            f"- **evidence:** {r['basis']}" + (f" (proved by {r['theorem']})" if r.get("theorem") else "") +
-           f"; {r['source']}; Lean value `{r['id']}` in `BrCross/Faults.lean`",
+           f"; {r['source']}; Lean value `{r['id']}` in `BrReview/Data.lean`",
            f"- **origin:** {r['origin']}: {r['origin_reason']}", ""]
     return "\n".join(md)
 
@@ -60,7 +60,7 @@ def main():
           "with the same criteria and the same evidence standards. Vague wording is reported only where it is one of "
           "Lexifina's kinds (a circular or conflicting definition, a gap, a vacuous condition); a vague term alone is "
           "not a fault here.", "",
-          "The codes come from their own projects at the revisions pinned in `lake-manifest.json` "
+          "The codes come from their own projects at the revisions pinned in `audit/lake-manifest.json` "
           "([lean-brazilian-civil-code](https://github.com/renoirvieir4/lean-brazilian-civil-code), "
           "[lean-brazilian-criminal-code](https://github.com/renoirvieir4/lean-brazilian-criminal-code)); the Lean "
           "library `BrCross` imports all three and proves what the words settle.", "",
@@ -141,7 +141,7 @@ def main():
     md += ["## Files", "",
            "- `results/cross/faults.csv`, `faults.jsonl`, `logical.csv`: the faults in Lexifina's columns (`results/SCHEMA.md`), "
            "with `code` (cc or penal); `target_citation` is the constitutional unit in conflict, or the court decision.",
-           "- `BrCross/Faults.lean`: every fault as a Lean value; `BrCross/Figures.lean`, `BrCross/Refs.lean`: the "
+           "- `BrReview/Data.lean`: every fault as a Lean value. `BrCross/Faults.lean` checks the sources. `BrCross/Figures.lean`, `BrCross/Refs.lean`: the "
            "agreements proved.",
            "- `review/cross/`: the specification (`SPEC.md`, `REVIEW.md`), the batches (`input/`), the first reading (`out/`), "
            "the second (`review/`), the third (`third.json`), the findings rejected (`rejected.json`).",
