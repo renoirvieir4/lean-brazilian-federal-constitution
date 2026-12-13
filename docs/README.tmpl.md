@@ -1,5 +1,7 @@
 # Lean Brazilian Federal Constitution
 
+[![Lean CI](https://github.com/renoirvieir4/lean-brazilian-federal-constitution/actions/workflows/lean.yml/badge.svg?branch=main&event=push)](https://github.com/renoirvieir4/lean-brazilian-federal-constitution/actions/workflows/lean.yml)
+
 **A Constituição da República Federativa do Brasil de 1988 em Lean.** The Brazilian Federal Constitution of 1988, the
 Ato das Disposições Constitucionais Transitórias (ADCT) and the own articles of every one of its 148 amendments (EC 1/1992
 to EC 142/2026, and the six revision amendments of 1994), written in Lean 4, so a proof checker can check what the

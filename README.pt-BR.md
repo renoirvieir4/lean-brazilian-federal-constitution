@@ -1,5 +1,7 @@
 # Constituição Federal do Brasil em Lean
 
+[![Verificação em Lean](https://github.com/renoirvieir4/lean-brazilian-federal-constitution/actions/workflows/lean.yml/badge.svg?branch=main&event=push)](https://github.com/renoirvieir4/lean-brazilian-federal-constitution/actions/workflows/lean.yml)
+
 **The Brazilian Federal Constitution in Lean.** A Constituição da República Federativa do Brasil de 1988, o Ato das
 Disposições Constitucionais Transitórias (ADCT) e os artigos próprios de cada uma das suas 148 emendas (EC 1/1992 a EC
 142/2026, e as seis emendas de revisão de 1994), escritos em Lean 4, para que um verificador de provas confira o que a
