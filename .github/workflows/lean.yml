@@ -25,7 +25,7 @@ jobs:
           build: true
           build-args: BrConst BrReview BrReview.Json
           test: true
-          use-github-cache: false
+          use-github-cache: true
           use-mathlib-cache: false
 
       - name: Check executable examples
@@ -36,6 +36,26 @@ jobs:
 
       - name: Report the axioms used by the proofs
         run: lake env lean tools/axioms.lean
+
+  audit:
+    name: Constitutional audit of both codes
+    needs: lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Reuse this commit's build when available. Lake rebuilds any missing targets.
+      - name: Restore and verify the Constitution library
+        uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          auto-config: false
+          build: true
+          build-args: BrConst BrReview BrReview.Json
+          use-github-cache: true
+          use-mathlib-cache: false
 
       - name: Check the Civil and Criminal Codes against the Constitution
         run: lake -d audit build BrCross BrCross.Axioms
