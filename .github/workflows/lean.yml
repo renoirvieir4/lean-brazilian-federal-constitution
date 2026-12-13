@@ -41,7 +41,7 @@ jobs:
     name: Constitutional audit of both codes
     needs: lean
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,5 +57,13 @@ jobs:
           use-github-cache: true
           use-mathlib-cache: false
 
+      # Keep the two largest citation proofs out of the parallel build.
+      - name: Verify Civil Code bill references one at a time
+        env:
+          LEAN_NUM_THREADS: "1"
+        run: lake -d audit build +BrLaw.Bill.Lint.LintRefs +BrLaw.Bill.Lint.BillRefsSites
+
       - name: Check the Civil and Criminal Codes against the Constitution
+        env:
+          LEAN_NUM_THREADS: "2"
         run: lake -d audit build BrCross BrCross.Axioms
